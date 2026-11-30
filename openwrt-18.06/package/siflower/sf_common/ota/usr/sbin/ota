@@ -41,7 +41,7 @@ auto_ota() {
     local url="http://ota.siflower.com/ota/files/getLatestByDevice/"
 
     # Perform the curl request and capture the response
-    response=$(curl -s -X POST "$url" -F "device_model=$(printf '%s' "$device_model")")
+    response=$(curl -s --connect-timeout 10 --max-time 30 -X POST "$url" -F "device_model=$(printf '%s' "$device_model")")
     # Extract values from the JSON response using sed
     mongoFileId=$(echo "$response" | sed -n 's/.*"mongoFileId":"\([^"]*\)".*/\1/p')
     name=$(echo "$response" | sed -n 's/.*"name":"\([^"]*\)".*/\1/p')
@@ -76,7 +76,7 @@ auto_ota() {
     # Download the file
     rm /tmp/firmware.bin > /dev/null 2>&1
     echo "Downloading file from $downloadUrl to /tmp/firmware.bin" > /dev/console
-    curl -s -o /tmp/firmware.bin "$downloadUrl"
+    curl -s --connect-timeout 10 --max-time 300 -o /tmp/firmware.bin "$downloadUrl"
     download_result=$?
 
     # Check the result of the download

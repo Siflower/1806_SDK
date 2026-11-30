@@ -5299,6 +5299,10 @@ static int hook_dev_xmit_path(struct sk_buff *skb)
 	//IFNAMSIZ = 16
 	unsigned char dev_name[32] = {'\0'};
 	int name_len = strlen(skb->dev->name);
+
+	if (g_wlan_hook_fn == NULL)
+		return ret;
+
 	memcpy(dev_name, skb->dev->name, name_len);
 
 	if(skb->dev->ieee80211_ptr)
