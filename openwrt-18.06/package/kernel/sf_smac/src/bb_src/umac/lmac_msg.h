@@ -424,6 +424,8 @@ enum mm_msg_tag
     MM_SEND_DEBUG_FRAME_REQ,
     // Confirmation that dbg frame
     MM_SEND_DEBUG_FRAME_IND,
+	//
+    MM_SET_MGMT_RATE_REQ,
     /// MAX number of messages
     MM_MAX,
 };
@@ -3379,4 +3381,10 @@ struct phy_radar_pulse
 // In our PHY a radar pulse is only one 32-bit word
     uint32_t pulse;
 };
+
+struct mm_set_mgmt_rate_req {
+    uint8_t rate;
+    uint8_t band;
+};
+
 #endif // LMAC_MSG_H_

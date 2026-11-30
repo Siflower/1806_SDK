@@ -6414,6 +6414,62 @@ static ssize_t siwifi_dbgfs_sta_tid_write(struct file *file,
 }
 DEBUGFS_READ_WRITE_FILE_OPS(sta_tid)
 
+static ssize_t siwifi_dbgfs_mgmt_rate_write(struct file *file,
+                                      const char __user *user_buf,
+                                      size_t count, loff_t *ppos)
+{
+    struct siwifi_hw *hw = private_data_proc_debug(file->private_data);
+    char buf[4];
+    u8 mgmt_rate = HW_RATE_LEN;
+
+    size_t len = min_t(size_t, count, sizeof(buf) - 1);
+    if (copy_from_user(buf, user_buf, len))
+        return -EFAULT;
+
+    sscanf(buf, "%hhu", &mgmt_rate);
+    if (mgmt_rate >= HW_RATE_LEN) {
+        printk("[%s] %d: Invalid rate(%d)", __func__, __LINE__, mgmt_rate);
+        return count;
+    }
+
+    hw->mgmt_rate = mgmt_rate;
+    if (siwifi_send_set_mgmt_rate_req(hw, mgmt_rate))
+        printk("[%s] %d: set mgmt frame rate failed!", __func__, __LINE__);
+
+    return count;
+}
+
+static ssize_t siwifi_dbgfs_mgmt_rate_read(struct file *file,
+                                           char __user *user_buf,
+                                           size_t count, loff_t *ppos)
+{
+    struct siwifi_hw *hw = private_data_proc_debug(file->private_data);
+    char buf[512];
+    int ret, size = sizeof(buf);
+
+    if (!hw->mod_params->is_hb) {
+        ret = scnprintf(buf, size,
+                        "2.4GHz valid rates (enum -> Mbps):\n"
+                        "0 -> 1,  1 -> 2,  2 -> 5.5, 3 -> 11\n"
+                        "4 -> 6,  5 -> 9,  6 -> 12,  7 -> 18\n"
+                        "8 -> 24, 9 -> 36, 10 -> 48, 11 -> 54\n\n\n");
+    } else {
+        ret = scnprintf(buf, size,
+                        "5GHz valid rates (enum -> Mbps):\n"
+                        "4 -> 6,  5 -> 9,  6 -> 12,  7 -> 18\n"
+                        "8 -> 24, 9 -> 36, 10 -> 48, 11 -> 54\n\n\n");
+    }
+
+    size -= ret;
+    ret += scnprintf(buf + ret, size, "PHY(%s) Current mgmt rate:%d\n",
+                            hw->mod_params->is_hb ? "5G" : "2.4G",
+                            hw->mgmt_rate);
+
+    return simple_read_from_buffer(user_buf, count, ppos, buf, ret);
+}
+
+DEBUGFS_READ_WRITE_FILE_OPS(mgmt_rate);
+
 #if defined CONFIG_SIWIFI_IGMP
 static ssize_t siwifi_dbgfs_enable_multicast_to_unicast_ssid_read(struct file *file,
                                     char __user *user_buf,
@@ -6749,6 +6805,7 @@ int siwifi_dbgfs_register(struct siwifi_hw *siwifi_hw, const char *name)
     DEBUGFS_ADD_FILE(send_frame_custom, dir_drv, S_IWUSR | S_IRUSR);
     DEBUGFS_ADD_FILE(rc_set_no_ss, dir_drv, S_IWUSR);
     DEBUGFS_ADD_FILE(ave_txq, dir_drv, S_IWUSR | S_IRUSR);
+    DEBUGFS_ADD_FILE(mgmt_rate,  dir_drv, S_IWUSR | S_IRUSR);
     return 0;
 
 err:

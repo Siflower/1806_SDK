@@ -83,7 +83,7 @@ int siwifi_send_tdls_cancel_chan_switch_req(struct siwifi_hw *siwifi_hw,
                                           struct siwifi_vif *siwifi_vif,
                                           struct siwifi_sta *siwifi_sta,
                                           struct tdls_cancel_chan_switch_cfm *cfm);
-
+int siwifi_send_set_mgmt_rate_req(struct siwifi_hw *siwifi_hw, u8 rate);
 #ifdef CONFIG_SIWIFI_P2P_DEBUGFS
 int siwifi_send_p2p_oppps_req(struct siwifi_hw *siwifi_hw, struct siwifi_vif *siwifi_vif,
                             u8 ctw, struct mm_set_p2p_oppps_cfm *cfm);

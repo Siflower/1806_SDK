@@ -146,6 +146,7 @@ static const char *const siwifi_mmid2str[MSG_I(MM_MAX)] = {
     [MSG_I(MM_GET_CHANNEL_INFO_CFM)]      = "MM_GET_CHANNEL_INFO_CFM",
     [MSG_I(MM_SEND_DEBUG_FRAME_REQ)]      = "MM_SEND_DEBUG_FRAME_REQ",
     [MSG_I(MM_SEND_DEBUG_FRAME_IND)]      = "MM_SEND_DEBUG_FRAME_IND",
+    [MSG_I(MM_SET_MGMT_RATE_REQ)]       = "MM_SET_MGMT_RATE_REQ",
 };
 
 static const char *const siwifi_dbgid2str[MSG_I(DBG_MAX)] = {

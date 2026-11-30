@@ -6207,6 +6207,11 @@ int siwifi_cfg80211_init(struct siwifi_plat *siwifi_plat, void **platform_data)
     siwifi_hw->ave_speed_cnt_thres   = AVE_SPEED_CNT_THRES;
     siwifi_hw->ave_speed_credits_low = AVE_SPEED_CREDITS_LOW;
     siwifi_hw->ave_speed_credits_up  = AVE_SPEED_CREDITS_UP;
+    /* Set rate for initalization */
+    if (siwifi_hw->mod_params->is_hb)
+        siwifi_hw->mgmt_rate = HW_RATE_6MBPS;
+    else
+        siwifi_hw->mgmt_rate = HW_RATE_1MBPS;
     siwifi_trace_init(siwifi_hw);
 
 #ifdef CONFIG_BRIDGE_ACCELERATE

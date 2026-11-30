@@ -266,6 +266,35 @@ struct siwifi_src_filter {
     unsigned long last_use;
 };
 
+enum siwifi_basic_rates
+{
+    /// 1Mbps
+    HW_RATE_1MBPS = 0,
+    /// 2Mbps
+    HW_RATE_2MBPS,
+    /// 5.5Mbps
+    HW_RATE_5_5MBPS,
+    /// 11Mbps
+    HW_RATE_11MBPS,
+    /// 6Mbps
+    HW_RATE_6MBPS,
+    /// 9Mbps
+    HW_RATE_9MBPS,
+    /// 12Mbps
+    HW_RATE_12MBPS,
+    /// 18Mbps
+    HW_RATE_18MBPS,
+    /// 24Mbps
+    HW_RATE_24MBPS,
+    /// 36Mbps
+    HW_RATE_36MBPS,
+    /// 48Mbps
+    HW_RATE_48MBPS,
+    /// 54Mbps
+    HW_RATE_54MBPS,
+    HW_RATE_LEN
+};
+
 //#define MAX_VIF_KEY_NUM 6
 struct siwifi_vif {
     struct list_head list;
@@ -1450,6 +1479,8 @@ struct siwifi_temp_ctl temp_ctl;
     uint16_t ave_speed_cnt_thres;
     uint16_t ave_speed_credits_low;
     uint16_t ave_speed_credits_up;
+    /* Rate of management frame, coresponsing to enum siwifi_basic_rates */
+    enum siwifi_basic_rates mgmt_rate;
 };
 
 

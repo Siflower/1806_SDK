@@ -3046,3 +3046,17 @@ int siwifi_send_debug_frame(struct siwifi_hw *siwifi_hw, struct mm_send_debug_fr
     }
     return siwifi_send_msg(siwifi_hw, req, 0, 0, NULL);
 }
+
+int siwifi_send_set_mgmt_rate_req(struct siwifi_hw *siwifi_hw, u8 rate)
+{
+    struct mm_set_mgmt_rate_req *req;
+    SIWIFI_DBG(SIWIFI_FN_ENTRY_STR);
+    req = siwifi_msg_zalloc(MM_SET_MGMT_RATE_REQ, TASK_MM, DRV_TASK_ID,
+                            sizeof(struct mm_set_mgmt_rate_req));
+    if(!req)
+        return -ENOMEM;
+    req->band = siwifi_hw->mod_params->is_hb;
+    req->rate = rate;
+    return siwifi_send_msg(siwifi_hw, req, 0, 0, NULL);
+}
+
